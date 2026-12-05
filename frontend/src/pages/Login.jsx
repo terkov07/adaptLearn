@@ -70,7 +70,9 @@ export default function Login() {
             onKeyDown={handleKeyDown}
           />
         </div>
-
+        <p className="auth-link" style={{ textAlign: 'right', marginTop: -8 }}>
+          <Link to="/forgot-password">Forgot password?</Link>
+        </p>
         {error && <p className="auth-error">{error}</p>}
 
         <button className="btn-primary" onClick={handleLogin}>

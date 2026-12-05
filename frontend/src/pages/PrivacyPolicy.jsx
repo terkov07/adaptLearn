@@ -36,6 +36,7 @@ export default function PrivacyPolicy() {
         <li><strong>Anthropic</strong> (maker of Claude, the AI model behind myadaptlearn) — receives the topic you're asking about, your education level, and, if you've uploaded one, the relevant text from your course material, in order to generate an explanation, quiz, or flashcards.</li>
         <li><strong>Railway</strong> — hosts our database and backend server.</li>
         <li><strong>Vercel</strong> — hosts our website.</li>
+        <li><strong>Resend</strong> — sends account emails on our behalf, such as password resets and a welcome message.</li>
       </ul>
       <p>Each of these acts as a data processor on our instructions, under their own commercial terms.</p>
 

@@ -1,6 +1,7 @@
 from flask import Blueprint, request, jsonify, session
 from models import db, User, UserPreferences, UserStats
 import bcrypt
+from services.email_service import send_email, welcome_email_html
 
 #style quiz algorithm
 def recommend_style(education, q1, q2, q3, q4, q5, q6):
@@ -144,6 +145,7 @@ def register():
 
     # Store user in session
     session['user_id'] = user.id
+    send_email(user.email, 'Welcome to myadaptlearn', welcome_email_html(user.nickname))
 
     return jsonify({
         'message': 'Account created successfully',

@@ -10,6 +10,7 @@ from routes.user import user_bp
 from routes.bookmarks import bookmarks_bp
 from routes.courses import courses_bp
 from datetime import date, timedelta
+from routes.password_reset import password_reset_bp
 
 
 load_dotenv()
@@ -354,10 +355,13 @@ app.register_blueprint(sessions_bp)
 app.register_blueprint(user_bp)
 app.register_blueprint(bookmarks_bp)
 app.register_blueprint(courses_bp)
+app.register_blueprint(password_reset_bp)
 
 with app.app_context():
     db.create_all()
     print("Tables created!")
+
+
 
 if __name__ == '__main__':
     app.run(debug=True)
