@@ -11,7 +11,7 @@ PLANS = {
         'explanations_per_month': int(os.getenv('FREE_EXPLANATIONS_PER_MONTH', 30)),
         'max_courses': int(os.getenv('FREE_MAX_COURSES', 3)),
         'documents_per_course': 0,
-        'scheduler': False,
+        'scheduler': True,
         'spaced_repetition': False,
     },
     'premium': {
@@ -19,7 +19,7 @@ PLANS = {
         'explanations_per_month': 400,   # fair-use cap, not advertised as a number
         'max_courses': None,             # unlimited
         'documents_per_course': 1,
-        'scheduler': False,
+        'scheduler': True,
         'spaced_repetition': False,
     },
     'plus': {

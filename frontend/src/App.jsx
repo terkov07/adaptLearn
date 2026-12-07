@@ -18,6 +18,8 @@ import TermsOfUse from './pages/TermsOfUse'
 import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
 import Plan from './pages/Plan'
+import Pricing from './pages/Pricing';
+import Refunds from './pages/Refunds';
 
 
 
@@ -45,6 +47,8 @@ function App() {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/plan" element={<Plan />} />
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/refunds" element={<Refunds />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>

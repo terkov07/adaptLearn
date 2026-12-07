@@ -377,7 +377,7 @@ export default function Settings() {
 
         {/* ── PLAN TAB ── */}
         {activeTab === 'plan' && <PlanSummary />}
-        
+
         {/* ── ACCOUNT TAB ── */}
         {activeTab === 'account' && (
           <div className="settings-card">
@@ -461,6 +461,8 @@ export default function Settings() {
       <div style={{ marginTop: 32, fontSize: 13, textAlign: 'center' }}>
         <a href="/privacy" style={{ color: 'var(--text-secondary)', marginRight: 16 }}>Privacy Policy</a>
         <a href="/terms" style={{ color: 'var(--text-secondary)' }}>Terms of Use</a>
+        <a href="/pricing" style={{ color: 'var(--text-secondary)' }}>Pricing</a>
+        <a href="/refunds" style={{ color: 'var(--text-secondary)' }}>Refunds</a>
       </div>
     </div>
 

@@ -166,6 +166,8 @@ export default function Landing() {
             <div style={{ marginTop: 8, fontSize: 13 }}>
               <Link to="/privacy" style={{ color: 'inherit', marginRight: 16 }}>Privacy Policy</Link>
               <Link to="/terms" style={{ color: 'inherit' }}>Terms of Use</Link>
+              <Link to="/pricing">Pricing</Link>
+              <Link to="/refunds">Refund Policy</Link>
             </div>
           </div>
         </section>
