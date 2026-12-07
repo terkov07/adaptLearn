@@ -43,6 +43,10 @@ def create_course():
     user_id = session.get('user_id')
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
+    from services.plans import check_course_allowed
+    allowed, limit_message = check_course_allowed(user_id)
+    if not allowed:
+        return jsonify({'error': limit_message, 'code': 'limit_reached'}), 402
 
     data = request.json
     if not data.get('title'):

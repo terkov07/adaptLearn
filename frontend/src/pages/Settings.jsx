@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import Navbar from '../components/Navbar'
+import PlanSummary from '../components/PlanSummary'
 
 
 const STYLES = [
@@ -188,7 +189,7 @@ export default function Settings() {
 
         {/* Tabs */}
         <div className="settings-tabs">
-          {['profile', 'preferences', 'appearance', 'account'].map(tab => (
+         {['profile', 'preferences', 'appearance', 'plan', 'account'].map(tab => (
             <button
               key={tab}
               className={`settings-tab ${activeTab === tab ? 'settings-tab-active' : ''}`}
@@ -374,6 +375,9 @@ export default function Settings() {
           </div>
         )}
 
+        {/* ── PLAN TAB ── */}
+        {activeTab === 'plan' && <PlanSummary />}
+        
         {/* ── ACCOUNT TAB ── */}
         {activeTab === 'account' && (
           <div className="settings-card">

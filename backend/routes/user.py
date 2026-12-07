@@ -75,6 +75,15 @@ def delete_account():
         return jsonify({'error': 'Must confirm with DELETE'}), 400
 
     user = User.query.get(user_id)
+    if not user:
+        return jsonify({'error': 'User not found'}), 404
+
+    # clear the rows from the newer tables, which have no direct link to the user
+    from services.plans import UserPlan
+    from routes.password_reset import PasswordResetToken
+    UserPlan.query.filter_by(user_id=user.id).delete()
+    PasswordResetToken.query.filter_by(user_id=user.id).delete()
+
     db.session.delete(user)
     db.session.commit()
     session.clear()

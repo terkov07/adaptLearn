@@ -11,7 +11,7 @@ from routes.bookmarks import bookmarks_bp
 from routes.courses import courses_bp
 from datetime import date, timedelta
 from routes.password_reset import password_reset_bp
-
+from routes.plan import plan_bp
 
 load_dotenv()
 
@@ -58,6 +58,10 @@ def explain():
     exam_board = data.get('exam_board')
     spec_code = data.get('spec_code')
     user_id = session.get('user_id')
+    from services.plans import check_explain_allowed
+    allowed, limit_message = check_explain_allowed(user_id)
+    if not allowed:
+        return jsonify({'error': limit_message, 'code': 'limit_reached'}), 402
 
     try:
         from services.claude_service import get_explanation
@@ -233,6 +237,9 @@ def extract():
     user_id = session.get('user_id')
     if not user_id:
         return jsonify({'error': 'Not logged in'}), 401
+    from services.plans import can_use_documents
+    if not can_use_documents(user_id):
+        return jsonify({'error': 'Uploading a syllabus or document is a Premium feature.', 'code': 'premium_required'}), 402
 
     if 'file' not in request.files:
         return jsonify({'error': 'No file uploaded'}), 400
@@ -356,6 +363,7 @@ app.register_blueprint(user_bp)
 app.register_blueprint(bookmarks_bp)
 app.register_blueprint(courses_bp)
 app.register_blueprint(password_reset_bp)
+app.register_blueprint(plan_bp)
 
 with app.app_context():
     db.create_all()

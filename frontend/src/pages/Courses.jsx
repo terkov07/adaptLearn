@@ -2,6 +2,7 @@ import API_URL from '../api'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
+import usePlan from '../hooks/usePlan'
 
 
 export default function Courses() {
@@ -9,6 +10,9 @@ export default function Courses() {
   const [courses, setCourses] = useState([])
   const [loading, setLoading] = useState(true)
   const [user, setUser] = useState(null)
+    const plan = usePlan()
+  const maxCourses = plan?.limits?.max_courses ?? null
+  const atCourseLimit = maxCourses !== null && (plan?.usage?.courses_used ?? 0) >= maxCourses
 
   useEffect(() => {
     async function load() {
@@ -60,6 +64,12 @@ export default function Courses() {
             + Build a course
           </button>
         </div>
+        {atCourseLimit && (
+          <div className="auth-error" style={{ marginBottom: 20 }}>
+            You're using {plan.usage.courses_used} of {maxCourses} courses on the {plan.label} plan.
+            Delete a course, or upgrade to Premium for unlimited courses.
+          </div>
+        )}
 
         {courses.length === 0 ? (
           <div className="empty-state">
@@ -113,7 +123,8 @@ export default function Courses() {
             {/* New course card */}
             <div
               className="course-card course-card-new"
-              onClick={() => navigate('/courses/new')}
+              style={{ opacity: atCourseLimit ? 0.5 : 1, cursor: atCourseLimit ? 'not-allowed' : undefined }}
+              onClick={() => { if (!atCourseLimit) navigate('/courses/new') }}
             >
               <div className="course-card-new-inner">
                 <span className="course-card-new-plus">+</span>

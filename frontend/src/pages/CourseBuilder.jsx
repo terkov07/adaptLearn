@@ -1,12 +1,17 @@
 import API_URL from '../api'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import usePlan from '../hooks/usePlan'
 
 
 const LEVELS = ['GCSE', 'A-Level', 'University', 'Beginner', 'Expert']
 
 export default function CourseBuilder() {
   const navigate = useNavigate()
+    const plan = usePlan()
+  const maxCourses = plan?.limits?.max_courses ?? null
+  const atCourseLimit = maxCourses !== null && (plan?.usage?.courses_used ?? 0) >= maxCourses
+  const importLocked = plan !== null && !(plan.limits.documents_per_course > 0)
   const [step, setStep] = useState(1)
 
   // step 1
@@ -125,6 +130,12 @@ export default function CourseBuilder() {
         </button>
 
         <h1 className="cb-title">Build a course</h1>
+        {atCourseLimit && (
+          <div className="auth-error" style={{ marginBottom: 16 }}>
+            You've reached the {maxCourses}-course limit on the {plan.label} plan.
+            Delete a course or upgrade to Premium to build another.
+          </div>
+        )}
 
         {/* ── STEP 1 — Name + Level ── */}
         {step === 1 && (
@@ -180,10 +191,14 @@ export default function CourseBuilder() {
             <div className="cb-source-grid">
               <button
                 className={`cb-source-card ${sourceType === 'import' ? 'cb-source-active' : ''}`}
-                onClick={() => setSourceType('import')}
+                onClick={() => { if (!importLocked) setSourceType('import') }}
+                disabled={importLocked}
+                style={importLocked ? { opacity: 0.55, cursor: 'not-allowed' } : undefined}
               >
                 <div className="cb-source-icon">↑</div>
-                <div className="cb-source-name">Import a document</div>
+                <div className="cb-source-name">
+                  Import a document {importLocked && '🔒 Premium'}
+                </div>
                 <div className="cb-source-desc">
                   Upload a PDF, slides or text — we extract the topics for you.
                 </div>
@@ -256,11 +271,11 @@ export default function CourseBuilder() {
               </div>
             )}
 
-            {extractError && (
+            {sourceType === 'import' && extractError && (
               <p className="auth-error">{extractError}</p>
             )}
 
-            {extractSuccess && (
+            {sourceType === 'import' && extractSuccess && (
               <div className="cb-extract-success">
                 ✓ Extracted {topics.length} topics from your document — review and edit below.
               </div>
@@ -325,7 +340,7 @@ export default function CourseBuilder() {
               className="btn-primary"
               style={{ flex: 1, marginBottom: 0 }}
               disabled={
-                (step === 1 && !title.trim()) ||
+                (step === 1 && (!title.trim() || atCourseLimit)) ||
                 (step === 2 && !sourceType)
               }
               onClick={() => {

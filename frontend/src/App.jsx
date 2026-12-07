@@ -17,6 +17,8 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfUse from './pages/TermsOfUse'
 import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
+import Plan from './pages/Plan'
+
 
 
 
@@ -42,6 +44,7 @@ function App() {
           <Route path="/terms" element={<TermsOfUse />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/plan" element={<Plan />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>
